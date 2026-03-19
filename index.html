@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHS Adhnian – Govt. High School, Sri Muktsar Sahib</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Punjabi:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a2342;--navy2:#0d2d52;--navy3:#1a3f6f;
+  --gold:#f5a623;--gold2:#ffc14d;--gold3:#fff3d6;
+  --light:#f5f3ee;--white:#ffffff;
+  --text:#1c1c2e;--muted:#6b7280;--border:#ddd5c0;
+  --green:#15803d;--red:#b91c1c;--lgray:#e8e4da;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans',sans-serif;background:var(--light);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* GEOMETRIC BG PATTERN */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(10,35,66,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(245,166,35,0.06) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230a2342' fill-opacity='0.025'%3E%3Cpath d='M40 0l8 14H32L40 0zm0 80l8-14H32L40 80zM0 40l14-8v16L0 40zm80 40l-14-8v16L80 40zM13.4 13.4l9.9 4.1-4.1 9.9-9.9-4.1 4.1-9.9zm53.2 53.2l9.9 4.1-4.1 9.9-9.9-4.1 4.1-9.9zM66.6 13.4l-4.1 9.9-9.9-4.1 4.1-9.9 9.9 4.1zM13.4 66.6l-4.1 9.9-9.9-4.1 4.1-9.9 9.9 4.1z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-color:var(--light);
+}
+
+/* === NAVBAR === */
+#navbar{background:var(--navy);position:sticky;top:0;z-index:999;box-shadow:0 3px 20px rgba(0,0,0,0.3);}
+.nav-brand{display:flex;align-items:center;gap:1rem;padding:.8rem 1.5rem;border-bottom:2px solid var(--gold);}
+.crest{width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--navy);border:3px solid rgba(255,255,255,0.2);}
+.brand-text h1{font-family:'Playfair Display',serif;color:white;font-size:1.05rem;line-height:1.25;}
+.brand-text p{color:var(--gold2);font-size:.72rem;margin-top:2px;}
+.hamburger{display:none;background:none;border:none;color:white;font-size:1.7rem;cursor:pointer;margin-left:auto;padding:.3rem;}
+.nav-links{display:flex;flex-wrap:wrap;}
+.nav-links a{color:#c8d6e8;font-size:.76rem;font-weight:500;padding:.55rem .9rem;text-decoration:none;border-right:1px solid rgba(255,255,255,0.08);transition:all .2s;cursor:pointer;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{background:var(--gold);color:var(--navy);font-weight:700;}
+@media(max-width:780px){
+  .hamburger{display:block;}
+  .nav-links{display:none;flex-direction:column;border-top:1px solid rgba(255,255,255,0.1);}
+  .nav-links.open{display:flex;}
+  .nav-links a{border-right:none;border-bottom:1px solid rgba(255,255,255,0.07);}
+}
+
+/* TICKER */
+.ticker-bar{background:var(--gold);padding:.32rem 0;overflow:hidden;position:relative;}
+.ticker-inner{display:inline-block;white-space:nowrap;animation:ticker 30s linear infinite;}
+.ticker-inner span{font-size:.78rem;font-weight:700;color:var(--navy);padding:0 2rem;}
+@keyframes ticker{0%{transform:translateX(100vw);}100%{transform:translateX(-100%);}}
+
+/* === PAGES === */
+.page{display:none;animation:fadeUp .35s ease both;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* === HOME PAGE === */
+.hero{background:linear-gradient(160deg,#061828 0%,var(--navy) 40%,#1a3f6f 100%);padding:4rem 1.5rem 3rem;text-align:center;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:40px;background:var(--light);clip-path:ellipse(55% 100% at 50% 100%);}
+.hero-badge{display:inline-block;background:rgba(245,166,35,0.18);border:1.5px solid var(--gold);color:var(--gold2);padding:.3rem 1.2rem;border-radius:30px;font-size:.75rem;font-weight:700;letter-spacing:1px;margin-bottom:1.2rem;text-transform:uppercase;}
+.hero h2{font-family:'Playfair Display',serif;color:white;font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.2;margin-bottom:.5rem;}
+.hero .punjabi{font-family:'Noto Sans Punjabi',sans-serif;color:var(--gold2);font-size:1.1rem;margin-bottom:.6rem;}
+.hero .motto-en{color:#8dafd6;font-size:.9rem;font-style:italic;margin-bottom:1.2rem;}
+.hero-location{color:#6b90b8;font-size:.82rem;margin-bottom:1.8rem;}
+.hero-location strong{color:#a8c4e0;}
+.hero-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn{display:inline-block;padding:.65rem 1.6rem;border-radius:7px;font-weight:700;font-size:.88rem;cursor:pointer;border:none;text-decoration:none;transition:all .2s;font-family:'Noto Sans',sans-serif;}
+.btn-gold{background:var(--gold);color:var(--navy);}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:white;border:2px solid rgba(255,255,255,0.5);}
+.btn-outline:hover{border-color:white;background:rgba(255,255,255,0.1);}
+
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--navy);gap:1px;}
+.stat-box{background:var(--navy2);padding:1.3rem;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);}
+.stat-label{font-size:.72rem;color:#7a9cc4;margin-top:.25rem;text-transform:uppercase;letter-spacing:.5px;}
+
+.section{max-width:980px;margin:2.5rem auto;padding:0 1.2rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--navy);position:relative;padding-bottom:.7rem;margin-bottom:1.4rem;}
+.section-title::after{content:'';position:absolute;bottom:0;left:0;width:60px;height:3px;background:var(--gold);}
+.section-title::before{content:'';position:absolute;bottom:0;left:63px;width:20px;height:3px;background:var(--gold2);}
+
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.85rem;margin:1rem 0;}
+.ql{background:white;border-radius:12px;padding:1.2rem .8rem;text-align:center;cursor:pointer;border:2px solid transparent;transition:all .25s;box-shadow:0 2px 10px rgba(0,0,0,0.06);}
+.ql:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 8px 24px rgba(245,166,35,0.2);}
+.ql .qi{font-size:1.8rem;margin-bottom:.5rem;display:block;}
+.ql span{font-size:.75rem;font-weight:700;color:var(--navy);display:block;}
+
+.announce-box{background:white;border-radius:12px;padding:1.2rem;box-shadow:0 2px 10px rgba(0,0,0,0.06);border-left:4px solid var(--gold);}
+.announce-item{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px solid var(--lgray);}
+.announce-item:last-child{border-bottom:none;padding-bottom:0;}
+.ann-date{background:var(--navy);color:white;padding:.3rem .6rem;border-radius:6px;font-size:.68rem;font-weight:700;text-align:center;min-width:46px;flex-shrink:0;}
+.ann-date .mon{display:block;color:var(--gold);}
+.ann-text{font-size:.85rem;color:#333;line-height:1.5;}
+.ann-badge{display:inline-block;background:var(--gold3);color:var(--navy);font-size:.65rem;font-weight:700;padding:.1rem .5rem;border-radius:10px;margin-left:.4rem;}
+
+.gallery-strip{display:flex;gap:.8rem;overflow-x:auto;padding:.5rem 0 1rem;scrollbar-width:thin;}
+.gal-item{flex-shrink:0;width:160px;height:110px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--navy3));display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:2.2rem;border:2px solid var(--border);}
+
+/* CARD */
+.card{background:white;border-radius:12px;padding:1.4rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin-bottom:1rem;}
+.card h3{color:var(--navy);font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.6rem;}
+.card p,.card li{color:#444;font-size:.88rem;line-height:1.75;}
+.card ul{padding-left:1.3rem;}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+
+/* ABOUT */
+.principal-card{display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;}
+.principal-photo{width:110px;height:130px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--navy3));display:flex;align-items:center;justify-content:center;font-size:3rem;flex-shrink:0;border:3px solid var(--gold);}
+.infra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;}
+.infra-box{background:white;border-radius:10px;padding:1rem;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);border-top:3px solid var(--gold);}
+.infra-box .ii{font-size:1.6rem;margin-bottom:.4rem;}
+.infra-box p{font-size:.78rem;font-weight:600;color:var(--navy);}
+.award-row{display:flex;align-items:center;gap:1rem;padding:.8rem;background:#fffbf0;border-radius:8px;margin-bottom:.6rem;border-left:4px solid var(--gold);}
+.award-row .ai{font-size:1.4rem;}
+.award-row p{font-size:.86rem;font-weight:600;color:var(--navy);}
+.award-row span{font-size:.78rem;color:var(--muted);}
+
+/* ADMISSION FORM */
+.form-section{background:white;border-radius:12px;padding:2rem;box-shadow:0 2px 12px rgba(0,0,0,.07);}
+.form-header{background:var(--navy);color:white;border-radius:10px;padding:1.2rem 1.5rem;margin-bottom:1.5rem;text-align:center;}
+.form-header h2{font-family:'Playfair Display',serif;font-size:1.3rem;}
+.form-header p{font-size:.8rem;color:var(--gold2);margin-top:.3rem;}
+.f-group{margin-bottom:1rem;}
+.f-group label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.3px;}
+.f-group input,.f-group select,.f-group textarea{width:100%;padding:.65rem .95rem;border:1.5px solid #d1cbbe;border-radius:7px;font-size:.9rem;font-family:'Noto Sans',sans-serif;background:#fafaf6;transition:border .2s,box-shadow .2s;}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,166,35,0.15);background:white;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.f-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+@media(max-width:580px){.f-row,.f-row3{grid-template-columns:1fr;}}
+.f-divider{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:.4rem;margin:1.4rem 0 1rem;}
+.submit-btn{background:var(--navy);color:white;padding:.8rem 2rem;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;width:100%;margin-top:.5rem;transition:background .2s;font-family:'Noto Sans',sans-serif;}
+.submit-btn:hover{background:var(--navy3);}
+.print-btn{background:var(--gold);color:var(--navy);padding:.55rem 1.4rem;border:none;border-radius:7px;font-weight:700;cursor:pointer;font-size:.85rem;float:right;font-family:'Noto Sans',sans-serif;}
+.form-note{font-size:.78rem;color:var(--muted);margin-top:.5rem;}
+
+/* RESULTS */
+.year-select{padding:.55rem 1rem;border:1.5px solid var(--border);border-radius:7px;font-size:.88rem;background:white;font-family:'Noto Sans',sans-serif;color:var(--navy);font-weight:600;}
+.result-card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);margin-bottom:1.4rem;}
+.rc-header{background:var(--navy);color:white;padding:1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}
+.rc-header h3{font-family:'Playfair Display',serif;font-size:1rem;}
+.badge{display:inline-block;padding:.25rem .85rem;border-radius:20px;font-size:.72rem;font-weight:700;}
+.badge-gold{background:var(--gold);color:var(--navy);}
+.badge-green{background:#dcfce7;color:var(--green);}
+.badge-blue{background:#dbeafe;color:#1d4ed8;}
+.rtable{width:100%;border-collapse:collapse;font-size:.86rem;}
+.rtable th{background:#f4f1ea;color:var(--navy);padding:.7rem 1rem;text-align:left;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.3px;}
+.rtable td{padding:.65rem 1rem;border-bottom:1px solid var(--lgray);}
+.rtable tr:last-child td{border-bottom:none;}
+.rtable tr:nth-child(even) td{background:#fdfcf8;}
+.pass{color:var(--green);font-weight:700;}
+.fail{color:var(--red);font-weight:700;}
+.topper-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;}
+.topper-card{background:white;border-radius:12px;padding:1.4rem;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.07);border-top:4px solid var(--gold);}
+.t-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy3));margin:0 auto .8rem;display:flex;align-items:center;justify-content:center;color:white;font-size:1.6rem;}
+.topper-card h4{font-size:.9rem;font-weight:700;color:var(--navy);}
+.topper-card .cls{font-size:.75rem;color:var(--muted);margin:.2rem 0;}
+.topper-card .pct{font-size:1.4rem;font-weight:700;color:var(--green);}
+.pseb-link{display:block;background:var(--gold3);border:2px solid var(--gold);color:var(--navy);padding:1rem 1.5rem;border-radius:10px;text-align:center;text-decoration:none;font-weight:700;margin-bottom:1.4rem;font-size:.9rem;}
+.pseb-link:hover{background:var(--gold);transition:.2s;}
+
+/* SYLLABUS */
+.class-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.ctab{padding:.45rem 1.1rem;border-radius:7px;border:2px solid var(--navy);background:transparent;color:var(--navy);font-weight:700;font-size:.83rem;cursor:pointer;transition:all .2s;font-family:'Noto Sans',sans-serif;}
+.ctab.active,.ctab:hover{background:var(--navy);color:white;}
+.syl-block{display:none;}
+.syl-block.active{display:block;}
+.subj-row{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.2rem;border-bottom:1px solid var(--lgray);font-size:.88rem;flex-wrap:wrap;gap:.5rem;}
+.subj-row:last-child{border-bottom:none;}
+.subj-name{font-weight:700;color:var(--navy);}
+.subj-desc{font-size:.78rem;color:var(--muted);margin-top:.15rem;}
+.dl-btn{background:var(--gold);color:var(--navy);padding:.3rem .9rem;border-radius:5px;font-size:.75rem;font-weight:700;border:none;cursor:pointer;white-space:nowrap;font-family:'Noto Sans',sans-serif;}
+.dl-btn:hover{background:var(--gold2);}
+.lesson-table{width:100%;border-collapse:collapse;font-size:.83rem;}
+.lesson-table th{background:var(--navy);color:white;padding:.6rem .9rem;text-align:left;}
+.lesson-table td{padding:.6rem .9rem;border-bottom:1px solid var(--lgray);}
+.lesson-table tr:nth-child(even) td{background:#fdfcf8;}
+
+/* STAFF */
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;}
+.staff-card{background:white;border-radius:12px;padding:1.4rem;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.07);border-bottom:3px solid transparent;transition:border-color .2s;}
+.staff-card:hover{border-bottom-color:var(--gold);}
+.staff-photo{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy3));margin:0 auto .9rem;display:flex;align-items:center;justify-content:center;color:white;font-size:1.8rem;border:3px solid var(--gold);}
+.staff-card h4{font-size:.92rem;font-weight:700;color:var(--navy);}
+.staff-card .desig{font-size:.76rem;color:var(--gold);font-weight:700;margin:.2rem 0;}
+.staff-card .subj{font-size:.75rem;color:var(--muted);}
+.staff-card .qual{font-size:.72rem;color:#999;margin-top:.3rem;}
+
+/* TIMETABLE */
+.tt-table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:500px;}
+.tt-table th{background:var(--navy);color:white;padding:.65rem .8rem;text-align:center;font-size:.75rem;}
+.tt-table th:first-child{background:var(--navy3);}
+.tt-table td{padding:.6rem .8rem;border:1px solid var(--lgray);text-align:center;line-height:1.35;}
+.tt-table .period-head{background:#f4f1ea;font-weight:700;color:var(--navy);font-size:.78rem;}
+.tt-table .break-row td{background:var(--gold3);color:var(--navy);font-weight:700;font-size:.78px;}
+.tt-wrap{overflow-x:auto;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.tt-sub{font-size:.72rem;color:var(--muted);display:block;}
+.tt-teacher{font-size:.7rem;color:var(--navy);font-style:italic;}
+
+/* ACTIVITIES */
+.event-list{display:flex;flex-direction:column;gap:.7rem;}
+.event-item{background:white;border-radius:10px;padding:1rem 1.2rem;display:flex;gap:1rem;align-items:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid var(--gold);}
+.event-date{background:var(--navy);color:white;border-radius:8px;padding:.4rem .7rem;text-align:center;min-width:52px;flex-shrink:0;}
+.event-date .eday{font-size:1.2rem;font-weight:700;font-family:'Playfair Display',serif;}
+.event-date .emon{font-size:.68rem;color:var(--gold2);}
+.event-info h4{font-size:.92rem;font-weight:700;color:var(--navy);}
+.event-info p{font-size:.8rem;color:var(--muted);margin-top:.2rem;}
+.event-type{display:inline-block;padding:.15rem .6rem;border-radius:10px;font-size:.67rem;font-weight:700;margin-top:.3rem;}
+.et-sports{background:#dbeafe;color:#1e40af;}
+.et-cultural{background:#fce7f3;color:#9d174d;}
+.et-academic{background:#dcfce7;color:#166534;}
+.et-national{background:#fff3cd;color:#92400e;}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.7rem;}
+.gal-box{height:100px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--navy3));display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer;transition:.2s;}
+.gal-box:hover{transform:scale(1.05);}
+
+/* NOTICE BOARD */
+.pinboard{background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c8b58a' fill-opacity='0.15'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");background-color:#f7eed8;border-radius:14px;padding:1.5rem;border:3px solid #c8a96a;}
+.notice-item{background:white;border-radius:8px;padding:1rem 1.2rem;margin-bottom:.85rem;display:flex;gap:1rem;align-items:flex-start;box-shadow:0 3px 10px rgba(0,0,0,.1);position:relative;border-left:5px solid var(--gold);}
+.notice-item.urgent{border-left-color:var(--red);}
+.notice-item.info{border-left-color:#2563eb;}
+.notice-pin{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:16px;height:16px;background:#cc2222;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.3);}
+.n-date{background:var(--navy);color:white;border-radius:6px;padding:.3rem .6rem;font-size:.7rem;font-weight:700;min-width:50px;text-align:center;flex-shrink:0;}
+.n-date .nm{color:var(--gold2);display:block;}
+.n-content h4{font-size:.9rem;font-weight:700;color:var(--navy);}
+.n-content p{font-size:.8rem;color:var(--muted);margin-top:.2rem;}
+.n-tag{display:inline-block;padding:.12rem .55rem;border-radius:10px;font-size:.65rem;font-weight:700;margin-top:.3rem;}
+.nt-exam{background:#fce7f3;color:#9d174d;}
+.nt-holiday{background:#dcfce7;color:var(--green);}
+.nt-scholarship{background:#dbeafe;color:#1e40af;}
+.nt-general{background:var(--gold3);color:#92400e;}
+.holiday-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.holiday-table th{background:var(--navy);color:white;padding:.6rem 1rem;text-align:left;}
+.holiday-table td{padding:.6rem 1rem;border-bottom:1px solid var(--lgray);}
+.holiday-table tr:nth-child(even) td{background:#fdfcf8;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:640px){.contact-grid{grid-template-columns:1fr;}}
+.contact-info-box{background:var(--navy);color:white;border-radius:12px;padding:1.8rem;}
+.contact-info-box h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1.2rem;color:var(--gold2);}
+.ci-row{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:1rem;}
+.ci-icon{width:36px;height:36px;border-radius:8px;background:rgba(245,166,35,0.15);border:1px solid rgba(245,166,35,0.3);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ci-info p{font-size:.85rem;color:#8dafd6;}
+.ci-info strong{color:white;font-size:.9rem;}
+.map-box{background:var(--lgray);border-radius:10px;height:200px;display:flex;align-items:center;justify-content:center;margin-top:1rem;border:2px solid var(--border);font-size:2.5rem;flex-direction:column;gap:.5rem;}
+.map-box p{font-size:.8rem;color:var(--muted);}
+.rti-box{background:#eff6ff;border:2px solid #bfdbfe;border-radius:10px;padding:1.2rem;margin-top:1rem;}
+.rti-box h4{color:#1e40af;font-size:.95rem;margin-bottom:.5rem;}
+.rti-box p{font-size:.82rem;color:#374151;line-height:1.6;}
+
+/* FOOTER */
+footer{background:var(--navy);color:#6b90b8;text-align:center;padding:2rem 1rem;margin-top:3rem;border-top:3px solid var(--gold);}
+footer .f-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;}
+footer .f-links a{color:#7a9cc4;font-size:.78rem;text-decoration:none;padding:.3rem .6rem;}
+footer .f-links a:hover{color:var(--gold);}
+footer p{font-size:.75rem;}
+footer strong{color:white;}
+
+/* SUCCESS TOAST */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--green);color:white;padding:.75rem 2rem;border-radius:30px;font-weight:700;font-size:.9rem;z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-brand">
+    <div class="crest">ਗ</div>
+    <div class="brand-text">
+      <h1>Govt. High School Adhnian</h1>
+      <p>Distt. Sri Muktsar Sahib, Punjab &bull; PSEB Affiliated</p>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a onclick="showPage('home')" class="active">🏠 Home</a>
+    <a onclick="showPage('about')">ℹ️ About</a>
+    <a onclick="showPage('admission')">📝 Admission</a>
+    <a onclick="showPage('results')">📊 Results</a>
+    <a onclick="showPage('syllabus')">📚 Syllabus</a>
+    <a onclick="showPage('staff')">👩‍🏫 Staff</a>
+    <a onclick="showPage('timetable')">📅 Time Table</a>
+    <a onclick="showPage('activities')">🏆 Activities</a>
+    <a onclick="showPage('notices')">📢 Notices</a>
+    <a onclick="showPage('contact')">📞 Contact</a>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span>📢 Admissions Open for Session 2025-26 — Apply Now!</span>
+    <span>🏆 Our students secured 98% pass rate in PSEB Board Exams 2024</span>
+    <span>📅 Annual Prize Distribution Ceremony — 25 March 2025</span>
+    <span>🎖️ School won District Level Sports Championship 2024</span>
+    <span>📚 Mid-Term Exams Schedule Released — Check Notice Board</span>
+    <span>🌱 Swachh Bharat Abhiyan Drive — 2 October 2024</span>
+  </div>
+</div>
+
+<!-- ========== HOME ========== -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">Est. 1985 &bull; Punjab Government School</div>
+    <h2>Government High School<br>Adhnian</h2>
+    <div class="punjabi">ਗਿਆਨ ਹੀ ਸ਼ਕਤੀ ਹੈ</div>
+    <div class="motto-en">"Knowledge is Power"</div>
+    <p class="hero-location">📍 <strong>Village Adhnian,</strong> Distt. Sri Muktsar Sahib, Punjab, India</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold" onclick="showPage('admission')">Apply for Admission</button>
+      <button class="btn btn-outline" onclick="showPage('results')">View Results</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-box"><div class="stat-num">650+</div><div class="stat-label">Students Enrolled</div></div>
+    <div class="stat-box"><div class="stat-num">28</div><div class="stat-label">Teaching Staff</div></div>
+    <div class="stat-box"><div class="stat-num">1985</div><div class="stat-label">Established</div></div>
+    <div class="stat-box"><div class="stat-num">98%</div><div class="stat-label">Board Pass Rate</div></div>
+    <div class="stat-box"><div class="stat-num">5</div><div class="stat-label">Classes (6–10)</div></div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Quick Links</h2>
+    <div class="quick-grid">
+      <div class="ql" onclick="showPage('admission')"><span class="qi">📝</span><span>Admission Form</span></div>
+      <div class="ql" onclick="showPage('results')"><span class="qi">📊</span><span>Results</span></div>
+      <div class="ql" onclick="showPage('syllabus')"><span class="qi">📚</span><span>Syllabus</span></div>
+      <div class="ql" onclick="showPage('timetable')"><span class="qi">📅</span><span>Time Table</span></div>
+      <div class="ql" onclick="showPage('notices')"><span class="qi">📢</span><span>Notice Board</span></div>
+      <div class="ql" onclick="showPage('staff')"><span class="qi">👩‍🏫</span><span>Staff</span></div>
+      <div class="ql" onclick="showPage('activities')"><span class="qi">🏆</span><span>Activities</span></div>
+      <div class="ql" onclick="showPage('contact')"><span class="qi">📞</span><span>Contact Us</span></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem;">Latest Announcements</h2>
+    <div class="announce-box">
+      <div class="announce-item">
+        <div class="ann-date">15<span class="mon">MAR</span></div>
+        <div class="ann-text">Admission forms for Class 6 to 9 are now available. Last date to apply: 31 March 2025. <span class="ann-badge">Admission</span></div>
+      </div>
+      <div class="announce-item">
+        <div class="ann-date">10<span class="mon">MAR</span></div>
+        <div class="ann-text">Annual Prize Distribution & Cultural Programme on 25 March 2025. All parents are cordially invited. <span class="ann-badge">Event</span></div>
+      </div>
+      <div class="announce-item">
+        <div class="ann-date">05<span class="mon">MAR</span></div>
+        <div class="ann-text">PSEB Class 10 Board Result 2024: GHS Adhnian achieves 98% pass rate. Congratulations to all students! <span class="ann-badge">Result</span></div>
+      </div>
+      <div class="announce-item">
+        <div class="ann-date">28<span class="mon">FEB</span></div>
+        <div class="ann-text">Mid-Term Examination schedule for all classes has been released. Please check the Notice Board for details. <span class="ann-badge">Exam</span></div>
+      </div>
+      <div class="announce-item">
+        <div class="ann-date">20<span class="mon">FEB</span></div>
+        <div class="ann-text">Post-Matric Scholarship applications for SC/BC students open. Submit documents to school office by 15 March. <span class="ann-badge">Scholarship</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem;">Photo Gallery</h2>
+    <div class="gallery-strip">
+      <div class="gal-item">🏫</div>
+      <div class="gal-item">🏅</div>
+      <div class="gal-item">🎨</div>
+      <div class="gal-item">⚽</div>
+      <div class="gal-item">📖</div>
+      <div class="gal-item">🌳</div>
+      <div class="gal-item">🎭</div>
+      <div class="gal-item">🎉</div>
+    </div>
+    <p style="font-size:.75rem;color:var(--muted);margin-top:.5rem;">* Actual school photos will replace placeholders upon publication</p>
+  </div>
+</div>
+
+<!-- ========== ABOUT ========== -->
+<div id="about" class="page">
+  <div class="section">
+    <h2 class="section-title" style="margin-top:1.5rem;">About Our School</h2>
+    <div class="g2">
+      <div class="card">
+        <h3>Our History</h3>
+        <p>Government High School Adhnian was established in 1985 under the Punjab Government's initiative to bring quality education to rural communities. Located in Village Adhnian, Distt. Sri Muktsar Sahib, the school has grown from humble beginnings to become a beacon of learning in the region.</p>
+        <p style="margin-top:.7rem;">Over four decades, we have produced thousands of successful alumni who have gone on to serve in government, medicine, engineering, agriculture, and other fields, making the region proud.</p>
+      </div>
+      <div class="card">
+        <h3>Vision & Mission</h3>
+        <ul>
+          <li><strong>Vision:</strong> To nurture every student into a responsible, educated, and empowered citizen who contributes to the nation's progress.</li>
+          <li style="margin-top:.5rem;"><strong>Mission:</strong> Provide quality education aligned with PSEB curriculum, foster holistic development through sports and culture, and ensure no student is left behind.</li>
+          <li style="margin-top:.5rem;"><strong>Values:</strong> Integrity, Discipline, Excellence, Inclusivity, and Service to society.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1rem;">
+      <h3>Principal's Message</h3>
+      <div class="principal-card">
+        <div class="principal-photo">👨‍💼</div>
+        <div>
+          <p><em>"Education is the most powerful tool that can change the world. At GHS Adhnian, we are committed to providing every child with the best possible learning environment. Our dedicated teachers, well-equipped classrooms, and rich extracurricular programs ensure that students grow not just academically, but as well-rounded individuals."</em></p>
+          <p style="margin-top:.8rem;"><strong>Sh. [Principal Name]</strong><br><span style="font-size:.8rem;color:var(--muted);">Principal, GHS Adhnian | M.A., B.Ed., M.Ed.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem;">School Infrastructure</h2>
+    <div class="infra-grid">
+      <div class="infra-box"><div class="ii">🏫</div><p>15 Classrooms</p></div>
+      <div class="infra-box"><div class="ii">💻</div><p>Computer Lab</p></div>
+      <div class="infra-box"><div class="ii">🔬</div><p>Science Lab</p></div>
+      <div class="infra-box"><div class="ii">📚</div><p>Library</p></div>
+      <div class="infra-box"><div class="ii">⚽</div><p>Sports Ground</p></div>
+      <div class="infra-box"><div class="ii">🚻</div><p>Separate Washrooms</p></div>
+      <div class="infra-box"><div class="ii">🍽️</div><p>Mid-Day Meal Kitchen</p></div>
+      <div class="infra-box"><div class="ii">♿</div><p>Ramp Access</p></div>
+      <div class="infra-box"><div class="ii">🚰</div><p>RO Water Facility</p></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem;">Achievements & Awards</h2>
+    <div class="award-row"><span class="ai">🥇</span><div><p>District Level Science Fair — 1st Position (2024)</p><span>Punjab School Education Department</span></div></div>
+    <div class="award-row"><span class="ai">🏆</span><div><p>Best Government School Award — Sri Muktsar Sahib District (2023)</p><span>District Education Office</span></div></div>
+    <div class="award-row"><span class="ai">⚽</span><div><p>District Football Champions — U-17 Boys Team (2024)</p><span>Punjab School Sports Association</span></div></div>
+    <div class="award-row"><span class="ai">📊</span><div><p>98% Pass Rate in PSEB Class 10 Board Exams (2024)</p><span>Punjab School Education Board</span></div></div>
+    <div class="award-row"><span class="ai">🌿</span><div><p>Swachh Vidyalaya Puraskar — State Level (2023)</p><span>Ministry of Education, India</span></div></div>
+  </div>
+</div>
+
+<!-- ========== ADMISSION ========== -->
+<div id="admission" class="page">
+  <div class="section">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;margin-top:1.5rem;">
+      <h2 class="section-title" style="margin-bottom:0;">Admission Form</h2>
+      <button class="print-btn" onclick="window.print()">🖨️ Print Form</button>
+    </div>
+    <div class="form-section">
+      <div class="form-header">
+        <h2>Government High School Adhnian</h2>
+        <p>Village Adhnian, Distt. Sri Muktsar Sahib, Punjab &bull; Session 2025–26 Admission Form</p>
+      </div>
+      <form onsubmit="submitForm(event)">
+        <div class="f-divider">Student Information</div>
+        <div class="f-row">
+          <div class="f-group"><label>Student Full Name *</label><input type="text" placeholder="Enter full name" required></div>
+          <div class="f-group"><label>Date of Birth *</label><input type="date" required></div>
+        </div>
+        <div class="f-row3">
+          <div class="f-group"><label>Gender *</label><select required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="f-group"><label>Class Applying For *</label><select required><option value="">Select Class</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div>
+          <div class="f-group"><label>Category *</label><select required><option value="">Select</option><option>General</option><option>SC</option><option>BC</option><option>OBC</option><option>EWS</option></select></div>
+        </div>
+        <div class="f-divider">Parent / Guardian Details</div>
+        <div class="f-row">
+          <div class="f-group"><label>Father's Name *</label><input type="text" placeholder="Father's full name" required></div>
+          <div class="f-group"><label>Mother's Name *</label><input type="text" placeholder="Mother's full name" required></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Father's Occupation</label><input type="text" placeholder="e.g. Farmer, Teacher"></div>
+          <div class="f-group"><label>Mobile Number *</label><input type="tel" placeholder="10-digit mobile number" maxlength="10" required></div>
+        </div>
+        <div class="f-divider">Academic Information</div>
+        <div class="f-row">
+          <div class="f-group"><label>Previous School Name *</label><input type="text" placeholder="Name of last attended school" required></div>
+          <div class="f-group"><label>Last Class Passed</label><input type="text" placeholder="e.g. Class 5"></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Percentage / Grade Obtained</label><input type="text" placeholder="e.g. 85% or A Grade"></div>
+          <div class="f-group"><label>Board / Affiliation</label><input type="text" placeholder="e.g. PSEB, CBSE"></div>
+        </div>
+        <div class="f-divider">Identity & Address</div>
+        <div class="f-row">
+          <div class="f-group"><label>Aadhaar Number *</label><input type="text" placeholder="12-digit Aadhaar number" maxlength="12" required></div>
+          <div class="f-group"><label>Religion</label><select><option value="">Select</option><option>Sikh</option><option>Hindu</option><option>Muslim</option><option>Christian</option><option>Other</option></select></div>
+        </div>
+        <div class="f-group"><label>Residential Address *</label><textarea placeholder="House No., Village/Town, Post Office, District, State, PIN" rows="3" required></textarea></div>
+        <div class="f-row">
+          <div class="f-group"><label>District</label><input type="text" value="Sri Muktsar Sahib" readonly style="background:#f0ede4;"></div>
+          <div class="f-group"><label>State</label><input type="text" value="Punjab" readonly style="background:#f0ede4;"></div>
+        </div>
+        <div class="f-divider">Declaration</div>
+        <div style="background:#fffbf0;border:1.5px solid var(--gold);border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:.83rem;color:#444;line-height:1.7;">
+          I hereby declare that all the information provided above is true and correct to the best of my knowledge. I understand that any false information may lead to cancellation of admission.
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Parent/Guardian Signature</label><input type="text" placeholder="Type full name as signature"></div>
+          <div class="f-group"><label>Date of Application</label><input type="date"></div>
+        </div>
+        <button type="submit" class="submit-btn">✅ Submit Admission Form</button>
+        <p class="form-note">* Marked fields are mandatory. Bring original documents at the time of admission. Office hours: 9:00 AM – 2:00 PM (Monday to Saturday).</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RESULTS ========== -->
+<div id="results" class="page">
+  <div class="section">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem;margin-bottom:1.4rem;">
+      <h2 class="section-title" style="margin-bottom:0;">Examination Results</h2>
+      <div>
+        <label style="font-size:.82rem;font-weight:700;color:var(--navy);margin-right:.5rem;">Academic Year:</label>
+        <select class="year-select" onchange="filterYear(this.value)">
+          <option>2023–24</option><option>2022–23</option><option>2021–22</option>
+        </select>
+      </div>
+    </div>
+
+    <a href="https://pseb.ac.in" target="_blank" class="pseb-link">🔗 Check PSEB Official Results at pseb.ac.in</a>
+
+    <div class="result-card">
+      <div class="rc-header">
+        <h3>PSEB Class 10 Board Examination — 2023–24</h3>
+        <span class="badge badge-gold">Board Exam</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="rtable">
+          <thead><tr><th>Roll No.</th><th>Student Name</th><th>English</th><th>Punjabi</th><th>Maths</th><th>Science</th><th>SST</th><th>Total%</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>101</td><td>Gurpreet Singh</td><td>88</td><td>90</td><td>92</td><td>87</td><td>85</td><td class="pct">88.4%</td><td class="pass">PASS</td></tr>
+            <tr><td>102</td><td>Manpreet Kaur</td><td>95</td><td>97</td><td>91</td><td>94</td><td>93</td><td class="pct">94.0%</td><td class="pass">PASS</td></tr>
+            <tr><td>103</td><td>Harjeet Singh</td><td>78</td><td>82</td><td>75</td><td>79</td><td>80</td><td class="pct">78.8%</td><td class="pass">PASS</td></tr>
+            <tr><td>104</td><td>Simran Kaur</td><td>91</td><td>89</td><td>96</td><td>93</td><td>90</td><td class="pct">91.8%</td><td class="pass">PASS</td></tr>
+            <tr><td>105</td><td>Rajwinder Singh</td><td>72</td><td>76</td><td>68</td><td>71</td><td>74</td><td class="pct">72.2%</td><td class="pass">PASS</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:.8rem 1.2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+        <span class="badge badge-green">✅ Pass Rate: 98%</span>
+        <span class="badge badge-blue">👥 Total Students: 52</span>
+        <span class="badge badge-gold">🥇 Highest: 94.0%</span>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="rc-header">
+        <h3>Annual Examination — Class 6 to 9 — 2023–24</h3>
+        <span class="badge badge-gold">Annual Exam</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="rtable">
+          <thead><tr><th>Class</th><th>Total Students</th><th>Passed</th><th>Failed</th><th>Pass%</th><th>Avg Score</th></tr></thead>
+          <tbody>
+            <tr><td>Class 6</td><td>130</td><td>128</td><td>2</td><td class="pass">98.5%</td><td>76.2%</td></tr>
+            <tr><td>Class 7</td><td>122</td><td>119</td><td>3</td><td class="pass">97.5%</td><td>74.8%</td></tr>
+            <tr><td>Class 8</td><td>118</td><td>115</td><td>3</td><td class="pass">97.5%</td><td>75.6%</td></tr>
+            <tr><td>Class 9</td><td>112</td><td>108</td><td>4</td><td class="pass">96.4%</td><td>73.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="section-title">Toppers' Honor Board — 2023–24</h2>
+    <div class="topper-grid">
+      <div class="topper-card"><div class="t-avatar">👧</div><h4>Manpreet Kaur</h4><div class="cls">Class 10 — Board Exam</div><div class="pct">94.0%</div><div style="color:var(--gold);font-size:.8rem;margin-top:.3rem;">🥇 School Topper</div></div>
+      <div class="topper-card"><div class="t-avatar">🧒</div><h4>Simran Kaur</h4><div class="cls">Class 10 — Board Exam</div><div class="pct">91.8%</div><div style="color:#aaa;font-size:.8rem;margin-top:.3rem;">🥈 2nd Position</div></div>
+      <div class="topper-card"><div class="t-avatar">👦</div><h4>Gurpreet Singh</h4><div class="cls">Class 10 — Board Exam</div><div class="pct">88.4%</div><div style="color:#cd7f32;font-size:.8rem;margin-top:.3rem;">🥉 3rd Position</div></div>
+      <div class="topper-card"><div class="t-avatar">👧</div><h4>Amandeep Kaur</h4><div class="cls">Class 9 — Annual</div><div class="pct">91.2%</div><div style="color:var(--gold);font-size:.8rem;margin-top:.3rem;">🌟 Class Topper</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SYLLABUS ========== -->
+<div id="syllabus" class="page">
+  <div class="section">
+    <h2 class="section-title" style="margin-top:1.5rem;">Syllabus — PSEB Curriculum</h2>
+    <div class="class-tabs">
+      <button class="ctab active" onclick="showSyl('syl6',this)">Class 6</button>
+      <button class="ctab" onclick="showSyl('syl7',this)">Class 7</button>
+      <button class="ctab" onclick="showSyl('syl8',this)">Class 8</button>
+      <button class="ctab" onclick="showSyl('syl9',this)">Class 9</button>
+      <button class="ctab" onclick="showSyl('syl10',this)">Class 10</button>
+    </div>
+
+    <div id="syl6" class="syl-block active card">
+      <h3>Class 6 — PSEB Syllabus 2024–25</h3>
+      <div class="subj-row"><div><div class="subj-name">Punjabi</div><div class="subj-desc">ਬੋਧ, ਵਿਆਕਰਨ, ਰਚਨਾ (Reading, Grammar, Composition)</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">English</div><div class="subj-desc">Reading, Writing, Grammar, Literature — NCERT based</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Hindi</div><div class="subj-desc">व्याकरण, रचना, पाठ्यपुस्तक (Grammar, Composition, Textbook)</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Mathematics</div><div class="subj-desc">Numbers, Fractions, Geometry, Mensuration, Basic Algebra</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Science</div><div class="subj-desc">Food, Materials, Living World, Motion, Light, Basic Environment</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Social Studies</div><div class="subj-desc">History, Geography, Civics — Punjab & India focused</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+    </div>
+
+    <div id="syl7" class="syl-block card">
+      <h3>Class 7 — PSEB Syllabus 2024–25</h3>
+      <div class="subj-row"><div><div class="subj-name">Punjabi</div><div class="subj-desc">Advanced Reading, Prose, Poetry, Grammar</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">English</div><div class="subj-desc">Comprehension, Letter Writing, Tenses, Active/Passive Voice</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Hindi</div><div class="subj-desc">Kavita, Gadya, Vyakaran, Nibandh</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Mathematics</div><div class="subj-desc">Integers, Algebraic Expressions, Triangles, Perimeter & Area</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Science</div><div class="subj-desc">Nutrition, Respiration, Heat, Acids & Bases, Soil, Weather</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Social Studies</div><div class="subj-desc">Tracing Changes, Inside Our Earth, State Governments</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+    </div>
+
+    <div id="syl8" class="syl-block card">
+      <h3>Class 8 — PSEB Syllabus 2024–25</h3>
+      <div class="subj-row"><div><div class="subj-name">Punjabi</div><div class="subj-desc">ਸ਼ਬਦ ਭੰਡਾਰ, ਅਲੰਕਾਰ, ਪਾਠ ਸੰਖੇਪ</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">English</div><div class="subj-desc">It So Happened, Honeydew — Literature + Writing Skills</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Hindi</div><div class="subj-desc">वसंत भाग 3, दूर्वा — Literature & Application</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Mathematics</div><div class="subj-desc">Rational Numbers, Linear Equations, Quadrilaterals, Exponents</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Science</div><div class="subj-desc">Crop Production, Microorganisms, Combustion, Cell, Force & Pressure</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Social Studies</div><div class="subj-desc">Resources & Dev., Land, Minerals, Parliament, Industries</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+    </div>
+
+    <div id="syl9" class="syl-block card">
+      <h3>Class 9 — PSEB Syllabus 2024–25</h3>
+      <div class="subj-row"><div><div class="subj-name">Punjabi (Core)</div><div class="subj-desc">ਕਾਵਿ-ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ, ਗਦ-ਰਚਨਾ, ਨਿਬੰਧ-ਲੇਖਣ</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">English</div><div class="subj-desc">Beehive, Moments — Literature, Grammar, Writing (Essay, Letter)</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Mathematics</div><div class="subj-desc">Number Systems, Polynomials, Coordinate Geometry, Triangles</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Science</div><div class="subj-desc">Matter, Atom, Cell, Tissue, Motion, Force, Gravitation, Sound</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Social Science</div><div class="subj-desc">French Revolution, Socialism, Climate, Food Security, Democracy</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Hindi / Computer</div><div class="subj-desc">Elective: Kshitij, Kritika / MS Office, Internet Basics</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+    </div>
+
+    <div id="syl10" class="syl-block card">
+      <h3>Class 10 — PSEB Syllabus 2024–25 (Board Year)</h3>
+      <div class="subj-row"><div><div class="subj-name">Punjabi (Compulsory)</div><div class="subj-desc">ਕਵਿਤਾ, ਕਹਾਣੀ, ਵਿਆਕਰਨ, ਨਿਬੰਧ — Full PSEB Syllabus</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">English</div><div class="subj-desc">First Flight, Footprints — Literature, Grammar, Writing Skills</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Mathematics</div><div class="subj-desc">Real Numbers, Polynomials, Quadratic Eq., Trigonometry, Statistics</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Science</div><div class="subj-desc">Chemical Reactions, Acids & Bases, Metals, Carbon, Life Processes, Light, Electricity</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Social Science</div><div class="subj-desc">Nationalism, Globalization, Resources, Gender, Democracy, Money</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+      <div class="subj-row"><div><div class="subj-name">Hindi / Computer Science</div><div class="subj-desc">Kshitij Part 2 / Advanced Computing — Python Basics</div></div><button class="dl-btn">⬇ Download PDF</button></div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3>Monthly Lesson Plan — March 2025</h3>
+      <div style="overflow-x:auto;">
+        <table class="lesson-table">
+          <thead><tr><th>Week</th><th>Class 6–7</th><th>Class 8–9</th><th>Class 10</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Week 1</strong><br>1–7 Mar</td><td>Fractions & Decimals<br>Punjabi Unit 5</td><td>Linear Equations<br>Metals & Non-Metals</td><td>Quadratic Equations<br>PSEB Revision Set A</td></tr>
+            <tr><td><strong>Week 2</strong><br>8–14 Mar</td><td>Geometry Basics<br>English Reading</td><td>Quadrilaterals<br>Food Security</td><td>Trigonometry<br>Chemical Reactions Rev.</td></tr>
+            <tr><td><strong>Week 3</strong><br>15–21 Mar</td><td>Science Chapter 6<br>SST India Map</td><td>Cell Structure<br>Climate & Adaptation</td><td>Statistics<br>Nationalism & Globe.</td></tr>
+            <tr><td><strong>Week 4</strong><br>22–31 Mar</td><td>Revision + Unit Tests</td><td>Revision + Unit Tests</td><td>Full Board Mock Exam</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== STAFF ========== -->
+<div id="staff" class="page">
+  <div class="section">
+    <h2 class="section-title" style="margin-top:1.5rem;">Staff & Faculty Directory</h2>
+    <div class="staff-grid">
+      <div class="staff-card"><div class="staff-photo">👨‍💼</div><h4>Sh. [Principal Name]</h4><div class="desig">Principal</div><div class="subj">Administration</div><div class="qual">M.A., B.Ed., M.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👩‍💼</div><h4>Smt. [VP Name]</h4><div class="desig">Vice Principal</div><div class="subj">Hindi & General</div><div class="qual">M.A. Hindi, B.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👨‍🏫</div><h4>Sh. Gurjant Singh</h4><div class="desig">Senior Teacher</div><div class="subj">Mathematics</div><div class="qual">M.Sc. Maths, B.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👩‍🏫</div><h4>Smt. Kulwinder Kaur</h4><div class="desig">Senior Teacher</div><div class="subj">Science</div><div class="qual">M.Sc. Physics, B.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👨‍🏫</div><h4>Sh. Amarjit Singh</h4><div class="desig">Teacher</div><div class="subj">Punjabi</div><div class="qual">M.A. Punjabi, B.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👩‍🏫</div><h4>Smt. Rajwant Kaur</h4><div class="desig">Teacher</div><div class="subj">English</div><div class="qual">M.A. English, B.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👨‍🏫</div><h4>Sh. Balvir Singh</h4><div class="desig">Teacher</div><div class="subj">Social Studies</div><div class="qual">M.A. History, B.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👩‍🏫</div><h4>Smt. Harpreet Kaur</h4><div class="desig">Teacher</div><div class="subj">Hindi</div><div class="qual">M.A. Hindi, B.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👨‍🏫</div><h4>Sh. Sukhdev Singh</h4><div class="desig">Teacher</div><div class="subj">Computer Science</div><div class="qual">BCA, M.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👨‍🏫</div><h4>Sh. Lakhwinder Singh</h4><div class="desig">PTI</div><div class="subj">Physical Education</div><div class="qual">B.P.Ed., M.P.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👩‍🏫</div><h4>Smt. Jaswinder Kaur</h4><div class="desig">Teacher</div><div class="subj">Art & Craft</div><div class="qual">B.F.A., B.Ed.</div></div>
+      <div class="staff-card"><div class="staff-photo">👨‍💼</div><h4>Sh. Manjit Singh</h4><div class="desig">Clerk / Office Staff</div><div class="subj">Administration</div><div class="qual">B.A., DTP</div></div>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:1rem;text-align:center;">* Staff list is subject to change per Government orders. Actual photos will be updated.</p>
+  </div>
+</div>
+
+<!-- ========== TIMETABLE ========== -->
+<div id="timetable" class="page">
+  <div class="section">
+    <h2 class="section-title" style="margin-top:1.5rem;">Weekly Time Table</h2>
+    <div class="class-tabs">
+      <button class="ctab active" onclick="showTT('tt6',this)">Class 6</button>
+      <button class="ctab" onclick="showTT('tt7',this)">Class 7</button>
+      <button class="ctab" onclick="showTT('tt8',this)">Class 8</button>
+      <button class="ctab" onclick="showTT('tt9',this)">Class 9</button>
+      <button class="ctab" onclick="showTT('tt10',this)">Class 10</button>
+    </div>
+
+    <div id="tt6" class="syl-block active">
+      <div class="tt-wrap">
+        <table class="tt-table">
+          <thead><tr><th>Period / Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr></thead>
+          <tbody>
+            <tr><td class="period-head">1st<br><span style="font-size:.68rem;color:var(--muted);">9:00–9:45</span></td><td>Punjabi<span class="tt-teacher">Sh. Amarjit</span></td><td>Maths<span class="tt-teacher">Sh. Gurjant</span></td><td>English<span class="tt-teacher">Smt. Rajwant</span></td><td>Science<span class="tt-teacher">Smt. Kulwinder</span></td><td>Hindi<span class="tt-teacher">Smt. Harpreet</span></td><td>SST<span class="tt-teacher">Sh. Balvir</span></td></tr>
+            <tr><td class="period-head">2nd<br><span style="font-size:.68rem;color:var(--muted);">9:45–10:30</span></td><td>Maths<span class="tt-teacher">Sh. Gurjant</span></td><td>English<span class="tt-teacher">Smt. Rajwant</span></td><td>Science<span class="tt-teacher">Smt. Kulwinder</span></td><td>Punjabi<span class="tt-teacher">Sh. Amarjit</span></td><td>Maths<span class="tt-teacher">Sh. Gurjant</span></td><td>English<span class="tt-teacher">Smt. Rajwant</span></td></tr>
+            <tr><td class="period-head">3rd<br><span style="font-size:.68rem;color:var(--muted);">10:30–11:15</span></td><td>English<span class="tt-teacher">Smt. Rajwant</span></td><td>Hindi<span class="tt-teacher">Smt. Harpreet</span></td><td>Maths<span class="tt-teacher">Sh. Gurjant</span></td><td>Hindi<span class="tt-teacher">Smt. Harpreet</span></td><td>SST<span class="tt-teacher">Sh. Balvir</span></td><td>Art & Craft<span class="tt-teacher">Smt. Jaswinder</span></td></tr>
+            <tr style="background:#fff9e6;"><td colspan="7" style="text-align:center;font-weight:700;color:var(--navy);font-size:.78rem;padding:.5rem;">☕ BREAK — 11:15 to 11:30 AM</td></tr>
+            <tr><td class="period-head">4th<br><span style="font-size:.68rem;color:var(--muted);">11:30–12:15</span></td><td>Science<span class="tt-teacher">Smt. Kulwinder</span></td><td>SST<span class="tt-teacher">Sh. Balvir</span></td><td>Hindi<span class="tt-teacher">Smt. Harpreet</span></td><td>Maths<span class="tt-teacher">Sh. Gurjant</span></td><td>Punjabi<span class="tt-teacher">Sh. Amarjit</span></td><td>P.E.<span class="tt-teacher">Sh. Lakhwinder</span></td></tr>
+            <tr><td class="period-head">5th<br><span style="font-size:.68rem;color:var(--muted);">12:15–1:00</span></td><td>SST<span class="tt-teacher">Sh. Balvir</span></td><td>Science<span class="tt-teacher">Smt. Kulwinder</span></td><td>Punjabi<span class="tt-teacher">Sh. Amarjit</span></td><td>English<span class="tt-teacher">Smt. Rajwant</span></td><td>Science<span class="tt-teacher">Smt. Kulwinder</span></td><td>Computer<span class="tt-teacher">Sh. Sukhdev</span></td></tr>
+            <tr style="background:#fff9e6;"><td colspan="7" style="text-align:center;font-weight:700;color:var(--navy);font-size:.78rem;padding:.5rem;">🍽️ LUNCH BREAK — 1:00 to 1:30 PM</td></tr>
+            <tr><td class="period-head">6th<br><span style="font-size:.68rem;color:var(--muted);">1:30–2:15</span></td><td>P.E.<span class="tt-teacher">Sh. Lakhwinder</span></td><td>Computer<span class="tt-teacher">Sh. Sukhdev</span></td><td>P.E.<span class="tt-teacher">Sh. Lakhwinder</span></td><td>Computer<span class="tt-teacher">Sh. Sukhdev</span></td><td>Art & Craft<span class="tt-teacher">Smt. Jaswinder</span></td><td>Assembly & Moral Ed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tt7" class="syl-block card"><p style="text-align:center;padding:2rem;color:var(--muted);">🗓️ Class 7 Timetable — Similar schedule. Contact school office for printed copy.</p></div>
+    <div id="tt8" class="syl-block card"><p style="text-align:center;padding:2rem;color:var(--muted);">🗓️ Class 8 Timetable — Similar schedule. Contact school office for printed copy.</p></div>
+    <div id="tt9" class="syl-block card"><p style="text-align:center;padding:2rem;color:var(--muted);">🗓️ Class 9 Timetable — Similar schedule. Contact school office for printed copy.</p></div>
+    <div id="tt10" class="syl-block card"><p style="text-align:center;padding:2rem;color:var(--muted);">🗓️ Class 10 Timetable — Board year schedule optimized for PSEB preparation. Contact office.</p></div>
+
+    <div class="card" style="margin-top:1.2rem;background:#fffbf0;border:1.5px solid var(--gold);">
+      <h3>School Timing Information</h3>
+      <div class="g2">
+        <ul>
+          <li>School Hours: <strong>9:00 AM – 2:15 PM</strong></li>
+          <li>Morning Assembly: <strong>8:55 – 9:00 AM</strong></li>
+          <li>Break: <strong>11:15 – 11:30 AM</strong></li>
+          <li>Lunch: <strong>1:00 – 1:30 PM</strong></li>
+        </ul>
+        <ul>
+          <li>Working Days: <strong>Monday to Saturday</strong></li>
+          <li>Each Period: <strong>45 minutes</strong></li>
+          <li>Saturday: <strong>Half Day / Activities</strong></li>
+          <li>Holidays: <strong>As per Punjab Govt. Calendar</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ACTIVITIES ========== -->
+<div id="activities" class="page">
+  <div class="section">
+    <h2 class="section-title" style="margin-top:1.5rem;">Activities & Events</h2>
+    <div class="g2">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:1rem;">Upcoming Events 2024–25</h3>
+        <div class="event-list">
+          <div class="event-item"><div class="event-date"><div class="eday">25</div><div class="emon">MAR</div></div><div class="event-info"><h4>Annual Prize Distribution Ceremony</h4><p>Felicitation of toppers, cultural performances, and sports awards.</p><span class="event-type et-cultural">Cultural</span></div></div>
+          <div class="event-item"><div class="event-date"><div class="eday">14</div><div class="emon">APR</div></div><div class="event-info"><h4>Baisakhi Celebration</h4><p>Punjabi cultural day — Bhangra, Gidda, folk songs and traditional dress.</p><span class="event-type et-cultural">Cultural</span></div></div>
+          <div class="event-item"><div class="event-date"><div class="eday">05</div><div class="emon">MAY</div></div><div class="event-info"><h4>Annual Sports Day</h4><p>Athletics, team sports, relay race, 100m dash, cricket, kabaddi.</p><span class="event-type et-sports">Sports</span></div></div>
+          <div class="event-item"><div class="event-date"><div class="eday">15</div><div class="emon">AUG</div></div><div class="event-info"><h4>Independence Day Celebration</h4><p>Flag hoisting, parade, cultural program and speech competition.</p><span class="event-type et-national">National</span></div></div>
+          <div class="event-item"><div class="event-date"><div class="eday">05</div><div class="emon">SEP</div></div><div class="event-info"><h4>Teachers' Day</h4><p>Students perform and honor teachers. Special assembly and felicitation.</p><span class="event-type et-academic">Academic</span></div></div>
+          <div class="event-item"><div class="event-date"><div class="eday">26</div><div class="emon">JAN</div></div><div class="event-info"><h4>Republic Day</h4><p>Flag hoisting ceremony, NCC parade, patriotic songs, speech.</p><span class="event-type et-national">National</span></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:1rem;">School Programs & Clubs</h3>
+        <div class="card" style="margin-bottom:.8rem;border-left:4px solid #3b82f6;"><h3>🪖 NCC Unit</h3><p>National Cadet Corps unit active with 40+ cadets. Regular drill, camps, and Republic Day parade participation.</p></div>
+        <div class="card" style="margin-bottom:.8rem;border-left:4px solid var(--green);"><h3>🌿 NSS Wing</h3><p>National Service Scheme with community service, tree plantation, cleanliness drives, and blood donation camps.</p></div>
+        <div class="card" style="margin-bottom:.8rem;border-left:4px solid var(--gold);"><h3>🎨 Cultural Club</h3><p>Bhangra, Gidda, Drama, Painting, and Music groups that participate in district and state competitions.</p></div>
+        <div class="card" style="border-left:4px solid #ec4899;"><h3>⚽ Sports Club</h3><p>Football, Kabaddi, Kho-Kho, Athletics — District Champions 2024 in Football and Kabaddi (Boys).</p></div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem;">Photo Gallery</h2>
+    <div class="gal-grid">
+      <div class="gal-box">🏫</div><div class="gal-box">🏅</div><div class="gal-box">🎭</div>
+      <div class="gal-box">⚽</div><div class="gal-box">🎨</div><div class="gal-box">🥁</div>
+      <div class="gal-box">📚</div><div class="gal-box">🌳</div><div class="gal-box">🎉</div>
+      <div class="gal-box">🏃</div><div class="gal-box">🤝</div><div class="gal-box">🏆</div>
+    </div>
+    <p style="font-size:.75rem;color:var(--muted);margin-top:.6rem;">Click on gallery items to view. Actual photos will be added upon publishing.</p>
+  </div>
+</div>
+
+<!-- ========== NOTICES ========== -->
+<div id="notices" class="page">
+  <div class="section">
+    <h2 class="section-title" style="margin-top:1.5rem;">📢 Notice Board</h2>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:1.2rem;">Official circulars, exam schedules, holiday list, and scholarship announcements.</p>
+
+    <div class="pinboard">
+      <div class="notice-item urgent"><div class="notice-pin"></div><div class="n-date">31<span class="nm">MAR</span></div><div class="n-content"><h4>Last Date — Admission Form Submission</h4><p>All admission forms for Session 2025–26 must be submitted to the school office by 31 March 2025.</p><span class="n-tag nt-general">Admission</span></div></div>
+      <div class="notice-item"><div class="notice-pin"></div><div class="n-date">28<span class="nm">FEB</span></div><div class="n-content"><h4>Mid-Term Examination Schedule Released</h4><p>Mid-term exams for Classes 6–9 will be held from 10–20 April 2025. Detailed schedule available at office.</p><span class="n-tag nt-exam">Exam</span></div></div>
+      <div class="notice-item info"><div class="notice-pin"></div><div class="n-date">20<span class="nm">FEB</span></div><div class="n-content"><h4>Post-Matric Scholarship 2024–25 — Applications Open</h4><p>SC/BC students of Class 9 & 10 are eligible. Submit Aadhaar, income certificate & marksheet to office by 15 March.</p><span class="n-tag nt-scholarship">Scholarship</span></div></div>
+      <div class="notice-item"><div class="notice-pin"></div><div class="n-date">15<span class="nm">JAN</span></div><div class="n-content"><h4>Annual Sports Day — 5 May 2025</h4><p>Students wishing to participate in athletics, football, kabaddi or kho-kho must register with PTI by 20 April.</p><span class="n-tag nt-general">Event</span></div></div>
+      <div class="notice-item"><div class="notice-pin"></div><div class="n-date">01<span class="nm">JAN</span></div><div class="n-content"><h4>Holiday List — Academic Year 2025</h4><p>Full holiday calendar for the year has been issued as per Punjab Govt. Gazette. See table below.</p><span class="n-tag nt-holiday">Holiday</span></div></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem;">Holiday List 2025</h2>
+    <div class="card" style="overflow-x:auto;">
+      <table class="holiday-table">
+        <thead><tr><th>Date</th><th>Holiday</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td>14 January</td><td>Makar Sankranti / Lohri</td><td>State Holiday</td></tr>
+          <tr><td>26 January</td><td>Republic Day</td><td>National Holiday</td></tr>
+          <tr><td>14 February</td><td>Guru Ravidas Jayanti</td><td>State Holiday</td></tr>
+          <tr><td>17 March</td><td>Holi</td><td>State Holiday</td></tr>
+          <tr><td>14 April</td><td>Baisakhi / Dr. Ambedkar Jayanti</td><td>National + State</td></tr>
+          <tr><td>1–30 June</td><td>Summer Vacation</td><td>School Vacation</td></tr>
+          <tr><td>15 August</td><td>Independence Day</td><td>National Holiday</td></tr>
+          <tr><td>2 October</td><td>Gandhi Jayanti</td><td>National Holiday</td></tr>
+          <tr><td>Oct–Nov</td><td>Diwali / Gurpurab (dates TBC)</td><td>State Holiday</td></tr>
+          <tr><td>25 December</td><td>Christmas Day</td><td>National Holiday</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:1rem;background:#fef2f2;border:1.5px solid #fecaca;">
+      <h3 style="color:var(--red);">📋 Exam Schedule 2024–25</h3>
+      <table class="holiday-table" style="margin-top:.8rem;">
+        <thead><tr><th>Examination</th><th>Classes</th><th>Schedule</th></tr></thead>
+        <tbody>
+          <tr><td>Half-Yearly Exams</td><td>6 to 9</td><td>September 2024</td></tr>
+          <tr><td>PSEB Board Practical</td><td>10</td><td>February 2025</td></tr>
+          <tr><td>PSEB Board Theory</td><td>10</td><td>March 2025</td></tr>
+          <tr><td>Mid-Term / Unit Tests</td><td>6 to 9</td><td>April 2025</td></tr>
+          <tr><td>Annual Examinations</td><td>6 to 9</td><td>May 2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CONTACT ========== -->
+<div id="contact" class="page">
+  <div class="section">
+    <h2 class="section-title" style="margin-top:1.5rem;">Contact Us</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-box">
+          <h3>📍 School Information</h3>
+          <div class="ci-row"><div class="ci-icon">🏫</div><div class="ci-info"><p>School Address</p><strong>Govt. High School Adhnian<br>Village Adhnian, Distt. Sri Muktsar Sahib<br>Punjab – 152026, India</strong></div></div>
+          <div class="ci-row"><div class="ci-icon">📞</div><div class="ci-info"><p>Phone Number</p><strong>+91-XXXXX-XXXXX (School Office)</strong></div></div>
+          <div class="ci-row"><div class="ci-icon">📧</div><div class="ci-info"><p>Email Address</p><strong>ghs.adhnian@punjabschools.gov.in</strong></div></div>
+          <div class="ci-row"><div class="ci-icon">🕐</div><div class="ci-info"><p>Office Hours</p><strong>Mon–Sat: 9:00 AM – 2:15 PM</strong></div></div>
+          <div class="ci-row"><div class="ci-icon">🏛️</div><div class="ci-info"><p>Affiliated To</p><strong>Punjab School Education Board (PSEB), Mohali</strong></div></div>
+        </div>
+        <div class="map-box"><span>🗺️</span><p>Google Maps — Village Adhnian, Sri Muktsar Sahib, Punjab</p></div>
+      </div>
+      <div>
+        <div class="card" style="height:100%;">
+          <h3>Send Us a Message</h3>
+          <form onsubmit="submitContact(event)" style="margin-top:.8rem;">
+            <div class="f-group"><label>Your Name *</label><input type="text" placeholder="Full name" required></div>
+            <div class="f-group"><label>Mobile / Email *</label><input type="text" placeholder="Phone number or email" required></div>
+            <div class="f-group"><label>Subject</label><input type="text" placeholder="e.g. Admission Inquiry, Result Query"></div>
+            <div class="f-group"><label>Message *</label><textarea rows="5" placeholder="Write your message here..." required></textarea></div>
+            <button type="submit" class="submit-btn">📨 Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="rti-box" style="margin-top:1.5rem;">
+      <h4>📋 Right to Information (RTI) — Section 4(1)(b)</h4>
+      <p>As per the Right to Information Act, 2005, Government High School Adhnian discloses the following: organizational structure, functions, duties of officers, salary details, budget allocation, and other mandated public disclosures. For RTI applications, contact the school office or submit via the Punjab Government RTI portal at <strong>rtipunjab.gov.in</strong>. The Public Information Officer (PIO) is the school Principal.</p>
+    </div>
+
+    <div class="g2" style="margin-top:1rem;">
+      <div class="card" style="background:#f0f9ff;border:1.5px solid #bfdbfe;"><h3 style="color:#1e40af;">🔗 Useful Links</h3><ul><li><a href="https://pseb.ac.in" target="_blank" style="color:#2563eb;">PSEB Official Website — pseb.ac.in</a></li><li><a href="https://educationpunjab.gov.in" target="_blank" style="color:#2563eb;">Punjab Education Dept. — educationpunjab.gov.in</a></li><li><a href="https://rtipunjab.gov.in" target="_blank" style="color:#2563eb;">RTI Punjab Portal</a></li><li><a href="https://scholarships.punjab.gov.in" target="_blank" style="color:#2563eb;">Punjab Scholarship Portal</a></li></ul></div>
+      <div class="card" style="background:#f0fdf4;border:1.5px solid #bbf7d0;"><h3 style="color:var(--green);">🚨 Grievance & Helpline</h3><p>For any grievance regarding school administration, education quality, or student welfare, contact:</p><ul style="margin-top:.6rem;"><li>District Education Office: Sri Muktsar Sahib</li><li>PSEB Helpline: 1800-XXX-XXXX (Toll Free)</li><li>CM Punjab Helpline: <strong>1100</strong></li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('admission')">Admission</a>
+    <a onclick="showPage('results')">Results</a>
+    <a onclick="showPage('syllabus')">Syllabus</a>
+    <a onclick="showPage('staff')">Staff</a>
+    <a onclick="showPage('timetable')">Time Table</a>
+    <a onclick="showPage('activities')">Activities</a>
+    <a onclick="showPage('notices')">Notices</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </div>
+  <p><strong>Government High School Adhnian</strong> &bull; Village Adhnian, Distt. Sri Muktsar Sahib, Punjab &bull; PSEB Affiliated</p>
+  <p style="margin-top:.4rem;">ਗਿਆਨ ਹੀ ਸ਼ਕਤੀ ਹੈ — Knowledge is Power &bull; &copy; 2025 GHS Adhnian. All Rights Reserved.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const links=document.querySelectorAll('.nav-links a');
+  const map={home:0,about:1,admission:2,results:3,syllabus:4,staff:5,timetable:6,activities:7,notices:8,contact:9};
+  if(map[id]!==undefined) links[map[id]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  const nav=document.getElementById('navLinks');
+  nav.classList.remove('open');
+}
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function showSyl(id,btn){
+  document.querySelectorAll('.syl-block').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.closest('.class-tabs').querySelectorAll('.ctab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function showTT(id,btn){
+  document.querySelectorAll('#timetable .syl-block').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.closest('.class-tabs').querySelectorAll('.ctab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+function submitForm(e){
+  e.preventDefault();
+  showToast('✅ Admission form submitted successfully! Office will contact you soon.');
+  e.target.reset();
+}
+function submitContact(e){
+  e.preventDefault();
+  showToast('📨 Message sent! We will respond within 2 working days.');
+  e.target.reset();
+}
+function filterYear(yr){
+  showToast('📊 Showing results for '+yr);
+}
+</script>
+</body>
+</html>
